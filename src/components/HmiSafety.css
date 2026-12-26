@@ -1,0 +1,31 @@
+/* =========================================================
+   HMI SAFETY (Flat industrial states)
+   ========================================================= */
+
+.control-panel .control-panel__buttons button.is-warning {
+  background: var(--amber-bg, rgba(217, 164, 65, 0.12));
+  border-color: var(--amber, #D9A441);
+}
+
+.control-panel .control-panel__buttons button.is-warning small {
+  color: var(--amber, #D9A441);
+  font-weight: 700;
+}
+
+.control-panel .control-panel__buttons button.is-warning .control-icon {
+  color: var(--amber, #D9A441);
+}
+
+.control-panel .control-panel__reset--fault {
+  color: var(--amber, #D9A441);
+  background: var(--amber-bg, rgba(217, 164, 65, 0.12));
+  border-color: var(--amber, #D9A441);
+}
+
+.control-panel .control-panel__reset--fault:hover {
+  background: rgba(217, 164, 65, 0.2);
+}
+
+.control-panel .control-panel__interlock strong.is-locked {
+  color: var(--red, #D14B4B);
+}

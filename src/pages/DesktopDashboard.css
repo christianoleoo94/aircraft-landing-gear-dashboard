@@ -1,0 +1,705 @@
+/* =========================================================
+   DESKTOP WORKSTATION (1366x768 - 1920x1080)
+   - Satu layar tanpa scroll (1100px ke atas)
+   - Pemisahan berbasis garis 1px, tanpa gradien/glow/blur
+   - Radius maksimal 4px
+   ========================================================= */
+
+.lgcs-shell {
+  width: 100%;
+  height: 100dvh;
+  display: flex;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.lgcs-main {
+  width: 100%;
+  height: 100dvh;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ================= SLIM 1-LINE HEADER ================= */
+.lgcs-topbar {
+  height: 42px;
+  min-height: 42px;
+  flex: 0 0 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 12px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.topbar-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.topbar-title-row h1 {
+  margin: 0;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.status-pill {
+  padding: 2px 8px;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.topbar-clock,
+.topbar-status,
+.topbar-rtt {
+  height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  white-space: nowrap;
+}
+
+.topbar-clock strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.online-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  flex-shrink: 0;
+}
+
+.lgcs-topbar .fault-toggle {
+  position: static;
+  height: 28px;
+  min-height: 28px;
+  padding: 0 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--amber);
+  background: var(--bg);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.lgcs-topbar .fault-toggle.is-open,
+.lgcs-topbar .fault-toggle.has-faults {
+  background: var(--amber-bg);
+  border-color: var(--amber);
+}
+
+.lgcs-topbar .fault-toggle b {
+  min-width: 16px;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  color: var(--bg);
+  background: var(--amber);
+  text-align: center;
+}
+
+/* ================= CONTENT AREA ================= */
+.lgcs-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  padding: var(--sp-2);
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+  overflow: hidden;
+}
+
+/* ================= RUNTIME STRIP ================= */
+.runtime-strip {
+  flex: 0 0 28px;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.runtime-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.runtime-item>span {
+  color: var(--muted);
+}
+
+.runtime-item strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.runtime-item strong.green {
+  color: var(--green);
+}
+
+.runtime-item strong.warning {
+  color: var(--amber);
+}
+
+.runtime-live {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--green);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+}
+
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+}
+
+/* ================= 2-COLUMN / DOCKED 3-COLUMN WORKSTATION GRID ================= */
+.desktop-grid {
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(430px, 490px);
+  gap: var(--sp-2);
+  overflow: hidden;
+}
+
+.desktop-grid.has-conductor {
+  grid-template-columns: minmax(0, 1.2fr) minmax(410px, 450px) 300px;
+}
+
+.desktop-col {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-2);
+}
+
+.desktop-col--conductor {
+  overflow: hidden;
+}
+
+.desktop-col--conductor .fault-panel {
+  position: static;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 10px;
+}
+
+/* ================= PANELS ================= */
+.panel {
+  min-width: 0;
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.panel-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 6px;
+  margin-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.heading-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  min-width: 0;
+}
+
+.panel-heading h2 {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.panel-kicker {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.heading-meta,
+.panel-node {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  white-space: nowrap;
+}
+
+/* ================= GEAR PANEL (LEFT TOP) ================= */
+.panel-gear {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.panel-gear .gear-visualization {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px;
+  gap: 6px;
+}
+
+.panel-gear .gear-canvas {
+  min-height: 180px;
+}
+
+/* ================= COMPACT HEALTH & SENSORS TABLE (LEFT BOTTOM) ================= */
+.health-panel {
+  flex: 0 0 auto;
+}
+
+.health-table-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.health-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.health-table:first-child {
+  border-right: 1px solid var(--line);
+}
+
+.health-tr th,
+.health-tr td {
+  padding: 4px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.health-tr:last-child th,
+.health-tr:last-child td {
+  border-bottom: none;
+}
+
+.health-tr th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.health-tr td {
+  text-align: right;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.health-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--muted);
+  flex-shrink: 0;
+}
+
+.health-tr.is-active .health-led {
+  background: var(--green);
+}
+
+.health-tr.is-active td {
+  color: var(--green);
+}
+
+.health-tr--caution .health-led {
+  background: var(--amber);
+}
+
+.health-tr--caution td {
+  color: var(--amber);
+}
+
+.health-tr--warning .health-led {
+  background: var(--red);
+}
+
+.health-tr--warning td {
+  color: var(--red);
+}
+
+.health-count {
+  padding: 2px 6px;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.health-count.warn {
+  color: var(--amber);
+  background: var(--amber-bg);
+  border-color: var(--amber);
+}
+
+.health-count.error {
+  color: var(--red);
+  background: var(--red-bg);
+  border-color: var(--red);
+}
+
+/* ================= GROUPED TELEMETRY MATRIX (RIGHT MIDDLE) ================= */
+.telemetry-panel {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.telemetry-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
+.telemetry-cell {
+  min-width: 0;
+  padding: 6px 8px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.telemetry-cell:nth-child(3n) {
+  border-right: none;
+}
+
+.telemetry-cell:nth-child(n + 4) {
+  border-bottom: none;
+}
+
+.telemetry-cell>span {
+  display: block;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+}
+
+.telemetry-cell>div {
+  margin-top: 2px;
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.telemetry-cell strong {
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-value);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.telemetry-cell strong.tone-blue {
+  color: var(--blue);
+}
+
+.telemetry-cell strong.tone-green {
+  color: var(--green);
+}
+
+.telemetry-cell strong.tone-amber {
+  color: var(--amber);
+}
+
+.telemetry-cell small {
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+
+/* ================= COLLAPSIBLE EVENT CONSOLE (RIGHT BOTTOM) ================= */
+.event-panel {
+  flex: 1 1 auto;
+  min-height: 96px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.event-panel.is-collapsed {
+  flex: 0 0 auto;
+  min-height: 0;
+}
+
+.event-panel.is-collapsed .panel-heading {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.event-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.console-clear {
+  height: 24px;
+  padding: 0 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.console-clear:hover:not(:disabled) {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.console-clear:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.event-header,
+.event-row {
+  display: grid;
+  grid-template-columns: 72px 110px 76px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.event-header {
+  flex: 0 0 auto;
+  padding: 4px 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  border-bottom: 1px solid var(--line);
+}
+
+.event-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.event-row {
+  padding: 4px 6px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  border-bottom: 1px solid var(--line);
+}
+
+.event-row>span {
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.event-name {
+  color: var(--blue);
+}
+
+.event-status {
+  color: var(--green);
+}
+
+.event-status.warning {
+  color: var(--amber);
+}
+
+.event-status.error {
+  color: var(--red);
+}
+
+.event-empty {
+  padding: 16px 8px;
+  text-align: center;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+/* ================= DOCKED FAULT PANEL ADJUSTMENTS ================= */
+.fault-panel__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ================= NARROW DESKTOP / TABLET (761px - 1099px, e.g. 768x1024) ================= */
+@media (max-width: 1099px) and (min-width: 761px) {
+
+  .lgcs-shell,
+  .lgcs-main {
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .lgcs-topbar {
+    height: auto;
+    flex-wrap: wrap;
+    padding: 8px 12px;
+  }
+
+  .lgcs-content {
+    overflow: visible;
+  }
+
+  .runtime-strip {
+    flex-wrap: wrap;
+    height: auto;
+    padding: 6px 10px;
+    gap: 10px;
+  }
+
+  .desktop-grid,
+  .desktop-grid.has-conductor {
+    grid-template-columns: 1fr;
+    overflow: visible;
+  }
+
+  .panel-gear .gear-canvas {
+    min-height: 300px;
+  }
+
+  .event-panel {
+    min-height: 200px;
+  }
+}
+
+/* ================= SHORT LAPTOP / DESKTOP VIEWPORTS (height <= 880px) ================= */
+/* Mencegah panel kanan (khususnya Event Console / Diagnostic Stream) terjepit dan memungkinkan scroll halaman */
+@media (max-height: 880px) and (min-width: 761px) {
+
+  .lgcs-shell,
+  .lgcs-main {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: clip;
+    overflow-y: visible;
+  }
+
+  .lgcs-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+  }
+
+  .lgcs-content {
+    overflow: visible;
+  }
+
+  .desktop-grid {
+    overflow: visible;
+  }
+
+  .panel-gear .gear-canvas {
+    min-height: 260px;
+  }
+
+  .event-panel:not(.is-collapsed) {
+    min-height: 210px;
+    max-height: 280px;
+  }
+}

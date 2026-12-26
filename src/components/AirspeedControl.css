@@ -1,0 +1,145 @@
+/* =========================================================
+   AIRSPEED CONTROL (Test Conductor)
+   Memakai token dari src/styles/tokens.css
+   ========================================================= */
+
+.airspeed-control {
+  display: grid;
+  gap: 8px;
+  padding: 10px;
+  margin-bottom: 8px;
+  background: var(--surface, #171C21);
+  border: 1px solid var(--line, #2B333B);
+  border-radius: var(--radius, 4px);
+}
+
+.airspeed-control.is-over {
+  background: var(--red-bg, rgba(209, 75, 75, 0.13));
+  border-color: var(--red, #D14B4B);
+}
+
+.airspeed-control__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.airspeed-control__head strong {
+  display: block;
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.airspeed-control__head small {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-2xs);
+  line-height: 1.35;
+}
+
+.airspeed-control__badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  color: var(--green);
+  background: var(--green-bg);
+  border: 1px solid var(--green);
+  border-radius: var(--radius-sm, 2px);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.airspeed-control.is-over .airspeed-control__badge {
+  color: var(--red);
+  background: var(--red-bg);
+  border-color: var(--red);
+}
+
+.airspeed-control__inputs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.airspeed-control__slider {
+  flex: 1 1 auto;
+  min-width: 0;
+  accent-color: var(--blue);
+  cursor: pointer;
+}
+
+.airspeed-control.is-over .airspeed-control__slider {
+  accent-color: var(--red);
+}
+
+.airspeed-control__field {
+  flex: 0 0 auto;
+  min-height: 28px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  color: var(--muted);
+  background: var(--bg, #14181C);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius, 4px);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.airspeed-control__field:focus-within {
+  border-color: var(--blue);
+}
+
+.airspeed-control__field input {
+  width: 5ch;
+  padding: 0;
+  color: var(--text);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  text-align: right;
+}
+
+.airspeed-control__presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+
+.airspeed-control__presets button {
+  min-height: 28px;
+  padding: 0 4px;
+  color: var(--muted);
+  background: var(--bg, #14181C);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm, 2px);
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  white-space: nowrap;
+}
+
+.airspeed-control__presets button:hover {
+  color: var(--text);
+  border-color: var(--line-strong);
+}
+
+.airspeed-control__presets button.is-selected {
+  color: var(--blue);
+  background: var(--blue-bg);
+  border-color: var(--blue);
+}
+
+.airspeed-control.is-over .airspeed-control__presets button.is-selected {
+  color: var(--red);
+  background: var(--red-bg);
+  border-color: var(--red);
+}

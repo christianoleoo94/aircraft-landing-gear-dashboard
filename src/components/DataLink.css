@@ -1,0 +1,61 @@
+/* =========================================================
+   DATA LINK: nada warna indikator koneksi (tanpa glow)
+   ========================================================= */
+
+.status-pill.status-pill--sim {
+  color: var(--blue);
+  background: var(--blue-bg);
+  border-color: var(--blue);
+}
+
+.status-pill.status-pill--warning {
+  color: var(--amber);
+  background: var(--amber-bg);
+  border-color: var(--amber);
+}
+
+.status-pill.status-pill--error {
+  color: var(--red);
+  background: var(--red-bg);
+  border-color: var(--red);
+}
+
+/* Titik status di top bar */
+.online-dot.online-dot--sim {
+  background: var(--blue);
+}
+
+.online-dot.online-dot--warning {
+  background: var(--amber);
+}
+
+.online-dot.online-dot--error {
+  background: var(--red);
+}
+
+/* Indikator di runtime strip */
+.runtime-live.runtime-live--sim {
+  color: var(--blue);
+}
+
+.runtime-live.runtime-live--warning {
+  color: var(--amber);
+}
+
+.runtime-live.runtime-live--error {
+  color: var(--red);
+}
+
+.live-dot.live-dot--sim {
+  background: var(--blue);
+  animation: none;
+}
+
+.live-dot.live-dot--warning {
+  background: var(--amber);
+}
+
+.live-dot.live-dot--error {
+  background: var(--red);
+  animation: none;
+}

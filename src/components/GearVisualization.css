@@ -1,0 +1,20 @@
+/* =========================================================
+   GEAR VISUALIZATION (Flat industrial HUD & sensor tag)
+   ========================================================= */
+
+.gear-canvas .gear-sensor-flag {
+  position: absolute;
+  z-index: 5;
+  top: 32px;
+  left: 10px;
+  padding: 4px 8px;
+  color: var(--red, #D14B4B);
+  background: var(--bg, #14181C);
+  border: 1px solid var(--red, #D14B4B);
+  border-radius: var(--radius, 4px);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  pointer-events: auto;
+}
